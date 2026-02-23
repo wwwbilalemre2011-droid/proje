@@ -1,0 +1,164 @@
+/* Temel Sıfırlama ve Font */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%; 
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Ana Kapsayıcı */
+#container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sol Sütun: Harita */
+#map-container {
+    flex: 2; /* Harita alanı */
+    position: relative;
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+#mapid {
+    height: 100%;
+    width: 100%;
+}
+
+/* Sağ Sütun: Kronoloji Listesi */
+#timeline-list-container {
+    flex: 1; /* Liste alanı */
+    overflow-y: auto;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Başlık ve Okul Adı Sabit Kalsın */
+.header-section {
+    padding: 20px;
+    background: #fff;
+    border-bottom: 2px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    color: #d32f2f;
+    text-align: center;
+}
+
+.school-name {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Arama Kutusu */
+#timeline-search {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Kronoloji Öğeleri */
+#timeline-events {
+    padding: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 25px;
+    padding-bottom: 20px;
+    border-left: 2px solid #e0e0e0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.timeline-item:hover {
+    border-left-color: #d32f2f;
+    background: #fffafa;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background-color: #fff;
+    border: 2px solid #d32f2f;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.timeline-date {
+    display: block;
+    font-weight: bold;
+    color: #d32f2f;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.timeline-title {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+}
+
+.timeline-description {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Arama kutusu için padding ayarı */
+#timeline-search {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box; /* Padding'in genişliği bozmasını engeller */
+}
+
+/* Liste konteynerinin scroll ayarı */
+#timeline-list-container {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}#quiz-button {
+    position: fixed; bottom: 30px; right: 30px;
+    background-color: #d32f2f; color: white;
+    padding: 15px 25px; border-radius: 50px;
+    cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 1000; display: flex; align-items: center; transition: 0.3s;
+}
+#quiz-button:hover { transform: scale(1.05); background-color: #b71c1c; }
+
+.modal {
+    display: none; position: fixed; z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+}
+.modal-content {
+    background-color: white; margin: 10% auto; padding: 20px;
+    width: 80%; max-width: 500px; border-radius: 10px; text-align: center;
+}
+.close { float: right; font-size: 28px; cursor: pointer; }
+.option-btn {
+    display: block; width: 100%; padding: 10px; margin: 10px 0;
+    border: 1px solid #ddd; border-radius: 5px; cursor: pointer;
+}
+.option-btn:hover { background-color: #f0f0f0; }
